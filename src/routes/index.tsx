@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useScroll,
+} from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -67,7 +74,13 @@ const STATS = [
   { value: "7", label: "Certifications" },
 ];
 
-const LEARNING = ["Flask", "API Development", "Automation Scripting", "Backend Architecture", "Advanced SQL"];
+const LEARNING = [
+  "Flask",
+  "API Development",
+  "Automation Scripting",
+  "Backend Architecture",
+  "Advanced SQL",
+];
 
 const SKILL_GROUPS: {
   title: string;
@@ -121,7 +134,13 @@ const SKILL_GROUPS: {
     title: "APIs & Concepts",
     Icon: Network,
     tone: "emerald",
-    items: ["REST APIs", "Responsive Web Design", "WCAG Accessibility", "Debugging", "API Integration"],
+    items: [
+      "REST APIs",
+      "Responsive Web Design",
+      "WCAG Accessibility",
+      "Debugging",
+      "API Integration",
+    ],
   },
   {
     title: "AI Tools",
@@ -250,13 +269,55 @@ const PROJECTS = [
 ];
 
 const CERTS: { title: string; issuer: string; year: string; Icon: Icon; tone: string }[] = [
-  { title: "Introduction to Prompt Engineering for Generative AI", issuer: "LinkedIn Learning", year: "2025", Icon: Sparkles, tone: "pink" },
-  { title: "Learning SQL Programming", issuer: "LinkedIn Learning", year: "2024", Icon: Database, tone: "indigo" },
-  { title: "Learning Git & GitHub", issuer: "LinkedIn Learning", year: "2026", Icon: GitBranch, tone: "purple" },
-  { title: "HTML, CSS and JavaScript for Web Developers", issuer: "Coursera · Johns Hopkins University", year: "2024", Icon: Code, tone: "orange" },
-  { title: "Python for Beginners", issuer: "Coursera · Google", year: "2024", Icon: Terminal, tone: "green" },
-  { title: "Generative AI Mastermind 2 Days Bootcamp", issuer: "Out Skill", year: "2025", Icon: Zap, tone: "orange" },
-  { title: "Computer Networking", issuer: "Great Learning", year: "2025", Icon: Network, tone: "blue" },
+  {
+    title: "Introduction to Prompt Engineering for Generative AI",
+    issuer: "LinkedIn Learning",
+    year: "2025",
+    Icon: Sparkles,
+    tone: "pink",
+  },
+  {
+    title: "Learning SQL Programming",
+    issuer: "LinkedIn Learning",
+    year: "2024",
+    Icon: Database,
+    tone: "indigo",
+  },
+  {
+    title: "Learning Git & GitHub",
+    issuer: "LinkedIn Learning",
+    year: "2026",
+    Icon: GitBranch,
+    tone: "purple",
+  },
+  {
+    title: "HTML, CSS and JavaScript for Web Developers",
+    issuer: "Coursera · Johns Hopkins University",
+    year: "2024",
+    Icon: Code,
+    tone: "orange",
+  },
+  {
+    title: "Python for Beginners",
+    issuer: "Coursera · Google",
+    year: "2024",
+    Icon: Terminal,
+    tone: "green",
+  },
+  {
+    title: "Generative AI Mastermind 2 Days Bootcamp",
+    issuer: "Out Skill",
+    year: "2025",
+    Icon: Zap,
+    tone: "orange",
+  },
+  {
+    title: "Computer Networking",
+    issuer: "Great Learning",
+    year: "2025",
+    Icon: Network,
+    tone: "blue",
+  },
 ];
 
 const SOCIALS = ALL_SOCIALS;
@@ -398,11 +459,7 @@ function Nav() {
           </div>
         </div>
       </header>
-      <AnimatePresence>
-        {open && (
-          <MobileMenu onClose={() => setOpen(false)} />
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );
 }
@@ -599,7 +656,12 @@ function Hero() {
             className="text-xl sm:text-2xl md:text-3xl font-light text-zinc-400"
           >
             <Typewriter
-              words={["Full Stack Developer", "React Developer", "Python Developer", "Frontend Engineer"]}
+              words={[
+                "Full Stack Developer",
+                "React Developer",
+                "Python Developer",
+                "Frontend Engineer",
+              ]}
             />
           </motion.p>
 
@@ -615,9 +677,8 @@ function Hero() {
             variants={staggerItem}
             className="text-[15px] md:text-base text-zinc-500 leading-relaxed max-w-xl mb-10"
           >
-            Computer Science graduate passionate about building scalable web
-            applications with Python & React. Turning ideas into clean,
-            efficient, production-ready code.
+            Computer Science graduate passionate about building scalable web applications with
+            Python & React. Turning ideas into clean, efficient, production-ready code.
           </motion.p>
 
           <motion.div variants={staggerItem} className="flex flex-wrap gap-3.5">
@@ -719,23 +780,18 @@ function About() {
                 </p>
                 <p className="text-[13px] text-zinc-400 leading-relaxed">
                   B.Tech Computer Engineering from{" "}
-                  <strong className="text-zinc-100">Atmiya University</strong>{" "}
-                  (CGPA: <strong className="text-indigo-400">7.98/10</strong>).
-                  Currently at ADI Tech.
+                  <strong className="text-zinc-100">Atmiya University</strong> (CGPA:{" "}
+                  <strong className="text-indigo-400">7.98/10</strong>). Currently at ADI Tech.
                 </p>
               </div>
             </div>
             <p className="text-base text-zinc-400 leading-relaxed mb-5">
               With hands-on experience at{" "}
-              <strong className="text-zinc-100">NS Global Corporation</strong>{" "}
-              and <strong className="text-zinc-100">ADI Tech</strong>, I've
-              built responsive apps, optimized databases, debugged complex
-              issues, and collaborated with cross-functional teams. Now
-              deepening expertise in{" "}
-              <strong className="text-zinc-100">
-                Python, Flask & backend architecture
-              </strong>
-              .
+              <strong className="text-zinc-100">NS Global Corporation</strong> and{" "}
+              <strong className="text-zinc-100">ADI Tech</strong>, I've built responsive apps,
+              optimized databases, debugged complex issues, and collaborated with cross-functional
+              teams. Now deepening expertise in{" "}
+              <strong className="text-zinc-100">Python, Flask & backend architecture</strong>.
             </p>
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
               <div className="flex items-center gap-2 mb-3">
@@ -833,9 +889,7 @@ function Skills() {
                   >
                     <Icon className={`w-5 h-5 ${t.text}`} />
                   </span>
-                  <h3 className="font-space font-semibold text-lg text-zinc-100">
-                    {title}
-                  </h3>
+                  <h3 className="font-space font-semibold text-lg text-zinc-100">{title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
@@ -899,7 +953,17 @@ function SkillMarquee({
   );
 }
 
-function Typewriter({ words, typeSpeed = 85, deleteSpeed = 45, holdMs = 1400 }: { words: string[]; typeSpeed?: number; deleteSpeed?: number; holdMs?: number }) {
+function Typewriter({
+  words,
+  typeSpeed = 85,
+  deleteSpeed = 45,
+  holdMs = 1400,
+}: {
+  words: string[];
+  typeSpeed?: number;
+  deleteSpeed?: number;
+  holdMs?: number;
+}) {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -915,11 +979,14 @@ function Typewriter({ words, typeSpeed = 85, deleteSpeed = 45, holdMs = 1400 }: 
       setIndex((i) => (i + 1) % words.length);
       return;
     }
-    const t = setTimeout(() => {
-      setText((prev) =>
-        deleting ? current.slice(0, prev.length - 1) : current.slice(0, prev.length + 1),
-      );
-    }, deleting ? deleteSpeed : typeSpeed);
+    const t = setTimeout(
+      () => {
+        setText((prev) =>
+          deleting ? current.slice(0, prev.length - 1) : current.slice(0, prev.length + 1),
+        );
+      },
+      deleting ? deleteSpeed : typeSpeed,
+    );
     return () => clearTimeout(t);
   }, [text, deleting, index, words, typeSpeed, deleteSpeed, holdMs]);
 
@@ -1260,9 +1327,7 @@ function Education() {
           <div className="max-w-3xl p-6 md:p-7 rounded-2xl bg-[#0e0e18] border border-white/[0.06]">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
               <div>
-                <h4 className="text-lg font-space font-bold">
-                  B.Tech in Computer Engineering
-                </h4>
+                <h4 className="text-lg font-space font-bold">B.Tech in Computer Engineering</h4>
                 <p className="text-indigo-400 font-medium text-sm mt-0.5">
                   Atmiya University · Rajkot, IN
                 </p>
@@ -1302,7 +1367,9 @@ function Education() {
                       {/* <span className="font-space text-xs font-bold text-zinc-500 tabular-nums w-6 text-right">
                         {String(i + 1).padStart(2, "0")}
                       </span> */}
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform ${t.bg}`}>
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform ${t.bg}`}
+                      >
                         <Icon className={`w-4 h-4 ${t.text}`} />
                       </div>
                     </div>
@@ -1357,7 +1424,7 @@ function Contact() {
               external
             />
             <ContactCard
-              href="https://www.google.com/maps/place/Ahmedabad,+Gujarat/" 
+              href="https://www.google.com/maps/place/Ahmedabad,+Gujarat/"
               Icon={MapPin}
               tone="purple"
               label="Location"
@@ -1374,9 +1441,9 @@ function Contact() {
                 Ready to start a project?
               </h3>
               <p className="text-zinc-400 mb-8 leading-relaxed">
-                I'm currently open to freelance projects, contract work, and
-                full-time opportunities. The fastest way to reach me is by
-                email — I usually reply within a day.
+                I'm currently open to freelance projects, contract work, and full-time
+                opportunities. The fastest way to reach me is by email — I usually reply within a
+                day.
               </p>
               <a
                 href="mailto:aryanvirani9853@gmail.com"
@@ -1433,9 +1500,7 @@ function ContactCard({
         <Icon className={`w-5 h-5 ${t.text}`} />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">
-          {label}
-        </p>
+        <p className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">{label}</p>
         <p className="text-sm font-medium break-all group-hover:text-indigo-300 transition-colors">
           {value}
         </p>
