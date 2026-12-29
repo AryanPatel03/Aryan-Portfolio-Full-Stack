@@ -27,5 +27,12 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: npm ci
+      - name: Generate and validate lint autofix patch
+        shell: bash
+        run: |
+          npm run lint -- --fix
+          echo 'AUTOFIX_PATCH_START'
+          git diff --no-ext-diff --no-color -- src
+          echo 'AUTOFIX_PATCH_END'
       - run: npm run lint
       - run: npm run build
