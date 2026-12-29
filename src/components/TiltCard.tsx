@@ -25,7 +25,10 @@ export function TiltCard({ children, className, as = "div", max = 8 }: Props) {
     x.set((e.clientX - r.left) / r.width - 0.5);
     y.set((e.clientY - r.top) / r.height - 0.5);
   };
-  const onLeave = () => { x.set(0); y.set(0); };
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   const MotionTag = motion[as] as typeof motion.div;
   return (
@@ -33,7 +36,11 @@ export function TiltCard({ children, className, as = "div", max = 8 }: Props) {
       ref={ref as never}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d", transformPerspective: 900 }}
+      style={
+        reduce
+          ? undefined
+          : { rotateX, rotateY, transformStyle: "preserve-3d", transformPerspective: 900 }
+      }
       className={className}
     >
       {children}
